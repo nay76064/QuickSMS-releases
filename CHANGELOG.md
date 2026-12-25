@@ -1,0 +1,68 @@
+# Changelog
+
+All notable changes to **QuickSMS** are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Every release corresponds to a `vX.Y.Z` tag in this repository, and the release
+workflow turns the matching section below into that release's notes.
+
+Source (private): https://github.com/nay76064/QuickSMS
+
+Rules the release workflow enforces (it fails the tag otherwise):
+
+- the heading must be exactly `## [X.Y.Z]` **starting at column 1** (no indent,
+  no bullet, no extra text before the bracket);
+- the section body must be non-empty;
+- CRLF line endings are tolerated, an empty section is not.
+
+## [Unreleased]
+
+## [1.0.0] — 2026-12-09
+
+First release. Fully offline default SMS app (SPEC v1.0, M0–M12).
+
+### Added
+
+- **Default SMS app** — role-based onboarding with a plain-language status
+  banner when the role is missing; reliability checklist with ColorOS/MIUI
+  autostart and battery-optimization guidance.
+- **Conversations** — paged list (All / Unread), read/unread counts,
+  day-grouped thread view, swipe actions, multi-select delete with undo.
+- **OTP handling** — §8.1 detection (labeled, context, alphanumeric,
+  bare-6 with false-positive guards, Burmese numerals), high-importance
+  `otp` channel, lockscreen-visible notification with **Copy code** /
+  **Open** actions, OTP card in the thread, optional auto-copy.
+- **Dual SIM** — per-SIM incoming labels, per-thread SIM picker, default-SIM
+  preference with graceful fallback when the saved SIM is removed.
+- **Sending** — delivery-report option, 3-attempt retry on failure with a
+  permanent FAILED state, failed-message retry from the thread.
+- **Search** — debounced full-text search with in-thread highlight.
+- **Blocking** — blocklist with manual number entry; blocked messages are
+  stored, marked read, hidden, and never notified.
+- **Localization** — English + Burmese (system-font-first), per-app language
+  setting independent of the system locale.
+- **Appearance** — light/dark/system tri-state theme.
+- **First-run import** — one-shot WorkManager import of the existing
+  `content://sms` mailbox with a low-priority progress notification.
+
+### Security & privacy
+
+- **No network access** — the app declares no `INTERNET` permission
+  (build-asserted); nothing ever leaves the device.
+- `android:allowBackup="false"`; no telemetry, no analytics, no accounts.
+- Clipboard OTP writes are marked sensitive on API ≥ 33.
+
+### Fixed during device acceptance (M11)
+
+- **Copy code could copy a reference number instead of the OTP**: senders
+  that append `(ref.1224)` *after* the code (`OTP is 888514 (ref.1224)`)
+  tripped the §8.1.2 "last token" heuristic. Reference-labeled tokens are
+  now excluded (SPEC §8.1.2 amended; +4 unit tests).
+- **Expedited import crashed on Android 7–11 (API 24–30)**: WorkManager's
+  expedited path calls `CoroutineWorker.getForegroundInfo()`, whose default
+  implementation throws. Overridden in `ImportWorker`.
+- **Snackbar notice was never shown on the compose screen** after a
+  default-SIM fallback: the notice was consumed before the effect could
+  render it.
+
+[1.0.0]: https://example.invalid/quicksms/releases/1.0.0
