@@ -1,42 +1,44 @@
 # Privacy Policy — QuickSMS
 
-_Last updated: YYYY-MM-DD_
-
-<!-- Adjust every section to what the app actually does. Delete anything that
-     does not apply; do not claim "no data" if the app uses a backend,
-     analytics, crash reporting or ads. Google Play requires this page. -->
+_Last updated: 2026-12-26_
 
 ## Summary
 
-<!-- One or two sentences a user can understand. Example: "QuickSMS is
-     fully offline: it does not collect, transmit or sell personal data." -->
+QuickSMS is **fully offline**: it does not collect, transmit or sell any
+personal data. The app has no network access at all — it does not declare
+the `INTERNET` permission — and there is no server, account, analytics,
+crash reporting or advertising in it.
 
 ## Data the app handles
 
-<!-- List what exists on the device and what leaves it. -->
-
-- **Stored on your device:** <!-- e.g. settings, your saved text -->
-- **Sent to a server:** <!-- e.g. none, or: an account email; a Supabase row -->
-- **Analytics / crash reports:** <!-- e.g. none -->
+- **Stored on your device:** your messages are read from the device's own
+  SMS provider and kept in an on-device database only so the app can
+  display them. Settings and the blocklist are stored locally too.
+- **Sent to a server:** nothing. Nothing you send, receive or search ever
+  leaves your phone; OTP codes you copy go to the local clipboard and
+  nowhere else.
+- **Analytics / crash reports:** none.
 
 ## Permissions
 
-<!-- Explain each dangerous permission and why it is needed. -->
+The permissions the app uses (`READ_SMS`, `SEND_SMS`, `RECEIVE_SMS`,
+`READ_PHONE_STATE`, notification access, and the default-SMS-app role)
+exist solely to let it act as your default SMS handler, and are granted by
+you through the Android system's default-app and permission dialogs.
 
 ## Third-party services
 
-<!-- e.g. Supabase (hosting, auth), Firebase (crash reporting), Google Play
-     services. Link their privacy policies. -->
+None. The app contains no third-party SDKs and makes no network calls.
 
 ## Data retention and deletion
 
-<!-- How long data is kept, and how a user requests deletion. If none is kept,
-     say so explicitly. -->
+The app backs up nothing (`android:allowBackup="false"`). Uninstalling it
+removes its local data permanently; there is no server-side copy to delete
+because no data is ever sent off the device.
 
 ## Children
 
-The app is not directed at children under 13 <!-- adjust to your target
-audience and store requirements -->.
+The app is not directed at children under 13.
 
 ## Changes
 
@@ -45,6 +47,3 @@ Material changes to this policy will be announced in the release notes.
 ## Contact
 
 **nay76064@gmail.com**
-
-<!-- or: open the Security tab and use "Report a vulnerability" for
-     security-sensitive reports. -->

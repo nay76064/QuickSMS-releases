@@ -1,16 +1,30 @@
 # QuickSMS
 
-<!-- One-paragraph pitch: what the app does, for whom, and the privacy stance
-     (e.g. fully offline, no accounts, no analytics). -->
+A fast, **fully offline** default SMS app built for instant OTP delivery.
+No internet permission, no accounts, no telemetry — messages never leave
+the device.
 
 **⬇ Download the signed APK from the [latest release](https://github.com/nay76064/QuickSMS-releases/releases/latest)**
 
 ## Features
 
-<!-- Bullet list of user-facing features. -->
-
-- **Feature one** — short description
-- **Feature two** — short description
+- **Default SMS app** with plain-language onboarding and a reliability
+  checklist including OEM-specific autostart/battery hints.
+- **OTP-first notifications**: detection rules, high-importance `otp`
+  channel, lockscreen **Copy code** / **Open** actions, OTP card in the
+  thread, optional auto-copy.
+- **Dual SIM**: per-SIM incoming labels, per-message SIM picker, default-SIM
+  preference with fallback when the saved SIM disappears.
+- **Conversations**: paged list, All/Unread filters, day-grouped threads,
+  swipe actions, multi-select delete with undo, debounced search.
+- **Sending**: delivery reports, 3-attempt automatic retry, explicit
+  permanent-FAILED state, tap-to-retry.
+- **Blocking**: blocklist — blocked messages are stored, marked read,
+  hidden, and never notified.
+- **English + Burmese**, light/dark/system theme, first-run import of the
+  existing mailbox.
+- **Zero network**: no `INTERNET` permission (build-asserted),
+  `android:allowBackup="false"`.
 
 ## Install
 
