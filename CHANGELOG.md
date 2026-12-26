@@ -17,6 +17,40 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-27
+
+Maintenance release. **No app-code changes** — the APK behaves exactly as
+1.0.0; only build configuration and documentation changed. The version bump
+itself is required so `versionCode` strictly increases for a build installed
+over 1.0.0.
+
+### Changed
+
+- **Release builds now fail fast when signing is misconfigured.**
+  `assembleRelease` aborts before any task runs if the keystore path is
+  unset, points at a file that does not exist, or the password is absent —
+  instead of silently emitting an unsigned APK (which had actually happened;
+  it was recorded in `docs/size-report.md`).
+- **Signing credentials resolve from three sources in order**: Gradle
+  properties (`QUICKSMS_STORE_*` / `QUICKSMS_KEY_*` in
+  `~/.gradle/gradle.properties`), then `keystore.properties`, then the
+  `QUICKSMS_KEYSTORE_*` environment variables used by CI. The Gradle
+  property names existed but were never read, so a working credential set
+  was invisible to the build.
+
+### Documentation
+
+- **Google Play Protect sideloading findings** recorded in
+  `docs/RELEASING.md`. Play Protect hard-blocks *any* sideloaded APK that
+  declares SMS permissions: an 8 KB APK containing no code at all
+  reproduced the identical "App blocked to protect your device" dialog from
+  `READ_SMS` alone, while `READ_CONTACTS` only produced "App scan
+  recommended". Signature verification passes and the local malware scan
+  reports the file clean, so this is policy, not a defect in the build —
+  and `adb install` of the same APK succeeds because shell installs are
+  exempt. The fresh-install smoke test now marks `adb install` as required.
+- `README.md` corrected to describe the credential resolution order above.
+
 ## [1.0.0] — 2026-12-09
 
 First release. Fully offline default SMS app (SPEC v1.0, M0–M12).
@@ -69,4 +103,5 @@ First release. Fully offline default SMS app (SPEC v1.0, M0–M12).
 
 - APK SHA-256: `6b582f6a7764ed977c6061d20113c42e661992faa81ac7e35fbedda96b57bc96`
 
+[1.0.1]: https://github.com/nay76064/QuickSMS-releases/releases/tag/v1.0.1
 [1.0.0]: https://github.com/nay76064/QuickSMS-releases/releases/tag/v1.0.0
