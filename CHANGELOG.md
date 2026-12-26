@@ -65,4 +65,8 @@ First release. Fully offline default SMS app (SPEC v1.0, M0–M12).
   default-SIM fallback: the notice was consumed before the effect could
   render it.
 
+### Notes
+
+- APK SHA-256: `6b582f6a7764ed977c6061d20113c42e661992faa81ac7e35fbedda96b57bc96`
+
 [1.0.0]: https://github.com/nay76064/QuickSMS-releases/releases/tag/v1.0.0
