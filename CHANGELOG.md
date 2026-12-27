@@ -17,6 +17,11 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-27
+
+Maintenance release. No app-code changes since 1.0.1; `versionName` is updated
+to 1.1.0 and `versionCode` to 3.
+
 ## [1.0.1] — 2026-12-27
 
 Maintenance release. **No app-code changes** — the APK behaves exactly as
