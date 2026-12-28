@@ -17,6 +17,28 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-28
+
+### Added
+
+- **Recipient picker** with recent senders, contacts, and contact groups; group
+  selection can address all group members.
+- **SIM selection** on the new-message screen and file attachment through
+  Android's file picker and messaging-app share flow.
+- **Message management** with multi-select, Select All, copy, forward, share,
+  star, details, and delete actions.
+- **Conversation management** with Select All, pinning, and a compact selection
+  toolbar for smaller screens.
+- **Message links** with handoff to the system browser, mail app, or dialer.
+
+### Fixed
+
+- Conversation pin and message star state persist across app restarts.
+- Message deletion and restore keep the local database synchronized with the
+  system SMS provider.
+- Conversation and message selection controls remain visible on narrow screens.
+
+
 ## [1.1.0] — 2026-12-27
 
 ### Added
