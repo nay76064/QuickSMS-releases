@@ -17,6 +17,13 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-29
+
+### Fixed
+
+- Restore deleted messages and conversations reliably when using Undo.
+- Preserve message stars and conversation pins during restoration, and report restoration failures.
+
 ## [1.2.0] — 2026-12-28
 
 ### Added
