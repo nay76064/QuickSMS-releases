@@ -17,6 +17,23 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-30
+
+### Added
+
+- **In-app notification settings** mirroring Android's notification page:
+  app-wide controls for showing notifications, badges, floating notifications,
+  lock-screen notifications, sound, vibration, and LED light, plus an
+  **Incoming messages** category for its floating, sound, vibration, LED, and
+  lock-screen preferences.
+
+### Changed
+
+- Disabling **Show notifications** now also disables and greys out dependent
+  notification options and revokes their effective permissions until
+  notifications are re-enabled. The same master-switch behavior applies to the
+  **Incoming messages** category and to the test notification action.
+
 ## [1.2.1] — 2026-12-29
 
 ### Fixed
