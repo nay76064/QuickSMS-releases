@@ -17,6 +17,19 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-12-30
+
+### Added
+
+- **Recoverable Trash** for deleted conversations, with a redesigned empty state and restore support.
+- **Dynamic message composer** shared by the thread and new-message screens: microphone indicator when empty, Send action with SMS/MMS label, clear (x) action, and a dismissible attachment preview card.
+
+### Fixed
+
+- Messages no longer disappear during provider sync, and restored conversations stay intact.
+- Compose contact picker filtering and message box placement above the keyboard.
+- Removed the background panel around the new-message composer.
+
 ## [1.3.0] — 2026-12-30
 
 ### Added
