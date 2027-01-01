@@ -46,8 +46,9 @@ Rules the release workflow enforces (it fails the tag otherwise):
 - Both editions share package `com.quicksms` and the same signing identity.
   Installing one replaces the other in place; they cannot be installed side by
   side.
-- MMS carrier verification is tracked by the release gate; the MMS APK is
-  attached only when the gate records `Decision: PASS` for the release commit.
+- This release includes both the SMS and MMS editions under explicit maintainer
+  approval for hands-on testing; carrier verification of MMS remains a separate
+  quality check and is not claimed as completed.
 
 ## [1.4.0] — 2026-12-30
 
