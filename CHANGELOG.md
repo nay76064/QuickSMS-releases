@@ -17,6 +17,38 @@ Rules the release workflow enforces (it fails the tag otherwise):
 
 ## [Unreleased]
 
+## [1.5.0] — 2027-01-01
+
+### Added
+
+- **Dual-edition SMS/MMS builds** from one source tree. The SMS edition remains
+  fully offline with no `INTERNET`, `RECEIVE_MMS`, or `RECORD_AUDIO` permission.
+  The MMS edition adds optional one-to-one MMS behind a default-off runtime
+  switch, including sending and receiving text with optional subjects, safe
+  attachment cards, image compression, and local audio recording/playback.
+- **Shared SMS/MMS data model** with a unified Room schema and migration path,
+  preserving conversations, drafts, trash, OTPs, notifications, and existing SMS
+  data across editions.
+- **Release safety checks** for both release editions: signer fingerprint,
+  package and version matching, manifest permission boundaries, SHA-256
+  checksum assets, and the < 10 MB APK size gate.
+
+### Changed
+
+- Unified composer and thread UI now supports MMS attachments, voice notes,
+  audio playback, and clearer send/download states while keeping MMS disabled by
+  default.
+- Improved timestamp handling, Burmese localization overlays, composer insets,
+  conversation ordering, and attachment rendering.
+
+### Notes
+
+- Both editions share package `com.quicksms` and the same signing identity.
+  Installing one replaces the other in place; they cannot be installed side by
+  side.
+- MMS carrier verification is tracked by the release gate; the MMS APK is
+  attached only when the gate records `Decision: PASS` for the release commit.
+
 ## [1.4.0] — 2026-12-30
 
 ### Added
